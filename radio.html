@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated radio buttons</title>
+<link rel="stylesheet" href="radio.css">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #fafafa;
+  }
+</style>
+<body>
+  <fieldset class="radios" data-motion="full">
+    <legend>Notifications</legend>
+    <label><input type="radio" name="notifications" value="all" checked>All activity</label>
+    <label><input type="radio" name="notifications" value="mentions">Mentions only</label>
+    <label><input type="radio" name="notifications" value="none">Off</label>
+  </fieldset>
+</body>
+</html>

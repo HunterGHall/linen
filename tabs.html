@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated tabs</title>
+<link rel="stylesheet" href="tabs.css">
+<script defer src="tabs.js"></script>
+<body>
+  <main class="tabs" data-motion="full">
+    <div role="tablist" aria-label="Linen elements">
+      <button role="tab" id="controls" aria-selected="true" aria-controls="controls-list">Controls</button>
+      <button role="tab" id="buttons" aria-selected="false" aria-controls="buttons-list" tabindex="-1">Buttons</button>
+      <button role="tab" id="motion" aria-selected="false" aria-controls="motion-list" tabindex="-1">Motion</button>
+    </div>
+    <section role="tabpanel" id="controls-list" aria-labelledby="controls">
+      <a href="temperature.html">Temperature dial</a>
+      <a href="volume.html">Volume slider</a>
+      <a href="toggle.html">Toggle switch</a>
+    </section>
+    <section role="tabpanel" id="buttons-list" aria-labelledby="buttons" inert>
+      <a href="send.html">Send</a>
+      <a href="copy.html">Copy</a>
+      <a href="like.html">Like</a>
+    </section>
+    <section role="tabpanel" id="motion-list" aria-labelledby="motion" inert>
+      <a href="spinner.html">Loading spinner</a>
+      <a href="download.html">Download</a>
+      <a href="refresh.html">Refresh</a>
+    </section>
+  </main>
+</body>
+</html>

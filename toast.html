@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated toast notification</title>
+<link rel="stylesheet" href="toast.css">
+<script defer src="toast.js"></script>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #fafafa;
+  }
+  @media (max-height: 260px) {
+    body { align-items: start; }
+    .trigger { margin-top: 16px; }
+  }
+</style>
+<body>
+  <button class="trigger" type="button">Show toast</button>
+  <div class="toast" data-motion="full">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="white" stroke="none"/>
+      <path class="tick" pathLength="1" d="m7.5 12 3 3 6-6"/>
+    </svg>
+    <span role="status"></span>
+    <button type="button" aria-label="Dismiss notification" disabled>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+    </button>
+    <div class="timer"></div>
+  </div>
+</body>
+</html>

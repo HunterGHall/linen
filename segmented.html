@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segmented control</title>
+<link rel="stylesheet" href="segmented.css">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #fafafa;
+  }
+</style>
+<body>
+  <div class="segments" role="radiogroup" aria-label="Time range" data-motion="full">
+    <label><input type="radio" name="range" value="day" checked>Day</label>
+    <label><input type="radio" name="range" value="week">Week</label>
+    <label><input type="radio" name="range" value="month">Month</label>
+  </div>
+</body>
+</html>

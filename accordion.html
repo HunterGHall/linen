@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated accordion</title>
+<link rel="stylesheet" href="accordion.css">
+<style>
+  body {
+    margin: 0;
+    background: #fafafa;
+    padding: max(24px, 50dvh - 135px) 0 24px;
+  }
+</style>
+<body>
+  <main class="accordion" data-motion="full">
+    <h2><button aria-expanded="true" aria-controls="about">What is Linen?</button></h2>
+    <div id="about">
+      <div><p>Linen is a collection of small, interactive web components in black, white, and shades of grey.</p></div>
+    </div>
+    <h2><button aria-expanded="false" aria-controls="setup">Do I need a framework?</button></h2>
+    <div id="setup" inert>
+      <div><p>No. Each demo runs in the browser with plain HTML, CSS, and JavaScript.</p></div>
+    </div>
+    <h2><button aria-expanded="false" aria-controls="browse">How do I find a component?</button></h2>
+    <div id="browse" inert>
+      <div><p>Open <a href="search.html">Linen Search</a> and type a name like “slider” to see matching demos.</p></div>
+    </div>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll('.accordion button');
+    for (const button of buttons) {
+      button.onclick = () => {
+        const opening = button.getAttribute('aria-expanded') === 'false';
+        for (const item of buttons) {
+          const expanded = item === button && opening;
+          item.setAttribute('aria-expanded', String(expanded));
+          document.getElementById(item.getAttribute('aria-controls')).inert = !expanded;
+        }
+      };
+    }
+  </script>
+</body>
+</html>

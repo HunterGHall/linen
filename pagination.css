@@ -1,0 +1,81 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #fafafa;
+}
+.pagination {
+  width: min(340px, 94vw);
+  color: #161616;
+  font: 500 15px/1.4 "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+}
+.pagination .pages { min-height: calc(var(--rows) * 46px); }
+.pagination a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  animation: page-in .3s cubic-bezier(.22,.75,.25,1) both;
+}
+.pagination a:hover { background: #eee; }
+.pagination a::before { content: attr(data-index); color: #707070; font-size: 13px; }
+.pagination a::after { content: '↗'; margin-left: auto; color: #777; }
+@keyframes page-in {
+  from { opacity: 0; transform: translateX(var(--from, 0)); }
+}
+.pagination nav {
+  display: flex;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #ddd;
+}
+.pagination .numbers {
+  position: relative;
+  display: flex;
+  flex: 1;
+  isolation: isolate;
+  background: #fafafa;
+}
+.pagination .numbers::before {
+  content: "";
+  position: absolute;
+  width: calc(100% / var(--count));
+  height: 100%;
+  background: radial-gradient(circle closest-side, #161616 92%, transparent 97%);
+  transform: translateX(var(--position, 0%));
+  transition: transform .4s cubic-bezier(.22,.8,.24,1);
+}
+.pagination button {
+  display: grid;
+  place-items: center;
+  width: 13%;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pagination .numbers button {
+  flex: 1;
+  color: white;
+  mix-blend-mode: difference;
+}
+.pagination button:disabled { opacity: .22; cursor: default; }
+.pagination svg { width: 20px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.pagination :focus-visible { outline: 2px solid #777; border-radius: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .pagination:not([data-motion="full"]) a { animation: none; }
+  .pagination:not([data-motion="full"]) .numbers::before { transition: none; }
+}

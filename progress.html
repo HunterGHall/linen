@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated progress bar</title>
+<link rel="stylesheet" href="progress.css">
+<script defer src="progress.js"></script>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #fafafa;
+  }
+</style>
+<body>
+  <div class="progress" data-state="running" data-motion="full">
+    <div class="track" role="progressbar" aria-label="Demo progress" aria-valuenow="0"></div>
+    <div class="status" aria-hidden="true">
+      <span>0%</span>
+      <svg viewBox="0 0 24 24"><path pathLength="1" d="m3 12 6 6L21 6"/></svg>
+    </div>
+  </div>
+</body>
+</html>

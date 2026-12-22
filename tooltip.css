@@ -1,0 +1,70 @@
+.hint {
+  position: relative;
+  color: white;
+  font: 500 14px/1.45 "Segoe UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.hint button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  background: #161616;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 0 #333, 0 4px 8px #0001;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .18s, background .18s;
+}
+.hint button:focus-visible { outline: 2px solid #666; outline-offset: 4px; }
+.hint button:active { transform: scale(.93); }
+.hint.visible button { background: #292929; }
+.hint [role=tooltip] {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  width: max-content;
+  max-width: min(214px, 80vw);
+  padding: 11px 16px;
+  text-align: center;
+  text-wrap: balance;
+  background: #161616;
+  border-radius: 14px;
+  box-shadow: 0 5px 14px #0002;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 7px);
+  transition: opacity .16s, transform .2s, visibility 0s .2s;
+}
+.hint [role=tooltip]::before {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 15px;
+}
+.hint [role=tooltip]::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 5px);
+  bottom: -4px;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+.hint.visible [role=tooltip] {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition: opacity .2s, transform .32s cubic-bezier(.2,.8,.2,1);
+}
+@media (max-height: 220px) {
+  .hint { margin-top: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hint:not([data-motion="full"]) * { transition: none; }
+}

@@ -1,28 +1,7 @@
 customElements.define('element-search', class extends HTMLElement {
   constructor() {
     super();
-    const items = [
-      ['Slide to Confirm', 'index'],
-      ['Download', 'download'],
-      ['Temperature Dial', 'temperature'],
-      ['Volume Slider', 'volume'],
-      ['Send Buttons', 'send'],
-      ['Toggle Switch', 'toggle'],
-      ['Play / Pause', 'play-pause'],
-      ['Copy Button', 'copy'],
-      ['Hold to Delete', 'hold-delete'],
-      ['Search Bar', 'search'],
-      ['Bookmark', 'bookmark'],
-      ['Loading Spinner', 'spinner'],
-      ['Brightness Slider', 'brightness'],
-      ['Checkbox', 'checkbox'],
-      ['Hamburger Menu', 'menu'],
-      ['Like Button', 'like'],
-      ['Dropdown', 'dropdown'],
-      ['Number Stepper', 'stepper'],
-      ['Password Visibility', 'password'],
-      ['Refresh Button', 'refresh']
-    ];
+    const items = linenElements;
     const root = this.attachShadow({mode:'open'});
     root.innerHTML = `
       <style>

@@ -1,0 +1,57 @@
+.accordion {
+  width: min(390px, 90vw);
+  margin: auto;
+  color: #161616;
+  font: 15px/1.55 "Segoe UI", system-ui, sans-serif;
+  --motion: .4s cubic-bezier(.25,.75,.25,1);
+  border-bottom: 1px solid #ddd;
+}
+.accordion h2 {
+  margin: 0;
+  border-top: 1px solid #ddd;
+}
+.accordion button {
+  position: relative;
+  width: 100%;
+  min-height: 62px;
+  padding: 14px 38px 14px 2px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  color: inherit;
+  font: 600 16px/1.4 "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.accordion button::before, .accordion button::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  right: 6px;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform var(--motion);
+}
+.accordion button::after { transform: rotate(90deg); }
+.accordion button[aria-expanded=true]::after { transform: rotate(180deg); }
+.accordion > div {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--motion), opacity .24s .08s;
+}
+.accordion > div[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows var(--motion), opacity .17s, visibility 0s .17s;
+}
+.accordion > div > div { overflow: hidden; min-height: 0; }
+.accordion p { margin: 0; padding: 0 26px 20px 2px; color: #555; }
+.accordion a { color: #161616; text-underline-offset: 3px; }
+.accordion :focus-visible { outline: 2px solid #777; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .accordion:not([data-motion="full"]) > div,
+  .accordion:not([data-motion="full"]) button::after { transition: none !important; }
+}

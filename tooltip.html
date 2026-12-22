@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated tooltip</title>
+<link rel="stylesheet" href="tooltip.css">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #fafafa;
+  }
+</style>
+<body>
+  <div class="hint" data-motion="full">
+    <button type="button" aria-label="About Linen" aria-describedby="tip">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="5" r="1.65" fill="currentColor"/>
+        <path d="M10 10h2v9m-2 0h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </button>
+    <span id="tip" role="tooltip">Linen is a collection of minimalist UI components.</span>
+  </div>
+  <script>
+    const hint = document.querySelector('.hint');
+    const button = hint.querySelector('button');
+    let pinned = false;
+    function show() { hint.classList.add('visible'); }
+    function hide() {
+      pinned = false;
+      hint.classList.remove('visible');
+    }
+    hint.onpointerenter = event => {
+      if (event.pointerType === 'mouse') show();
+    };
+    hint.onpointerleave = event => {
+      if (event.pointerType === 'mouse' && !pinned && !button.matches(':focus-visible')) hide();
+    };
+    button.onfocus = () => {
+      if (button.matches(':focus-visible')) show();
+    };
+    button.onblur = hide;
+    button.onclick = () => {
+      if (pinned) hide();
+      else { pinned = true; show(); }
+    };
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') hide();
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!hint.contains(event.target)) hide();
+    });
+  </script>
+</body>
+</html>

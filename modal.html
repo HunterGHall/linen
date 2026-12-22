@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated modal</title>
+<link rel="stylesheet" href="modal.css">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #fafafa;
+  }
+</style>
+<body>
+  <button class="trigger" type="button" aria-haspopup="dialog">Open modal</button>
+  <dialog class="modal" aria-labelledby="title" aria-describedby="description" data-motion="full">
+    <button class="close" type="button" aria-label="Close" autofocus>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <h1 id="title">Explore Linen</h1>
+    <p id="description">Browse the collection or search for a component by name.</p>
+    <div class="actions">
+      <a href="search.html">Search</a>
+      <a href="pagination.html">Browse all</a>
+    </div>
+  </dialog>
+  <script>
+    const modal = document.querySelector('.modal');
+    document.querySelector('.trigger').onclick = () => modal.showModal();
+    modal.querySelector('.close').onclick = () => modal.close();
+    let outside = false;
+    function onBackdrop(event) {
+      const box = modal.getBoundingClientRect();
+      return event.clientX < box.left || event.clientX > box.right ||
+             event.clientY < box.top || event.clientY > box.bottom;
+    }
+    modal.onpointerdown = event => { outside = onBackdrop(event); };
+    modal.onclick = event => {
+      if (outside && event.target === modal && onBackdrop(event)) modal.close();
+      outside = false;
+    };
+  </script>
+</body>
+</html>
