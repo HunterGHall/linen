@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamburger menu</title>
+<link rel="stylesheet" href="menu.css">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #fafafa;
+  }
+</style>
+<body>
+  <nav class="menu" data-motion="full" aria-label="Element demos">
+    <button type="button" aria-label="Menu" aria-expanded="false" aria-controls="links">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M3 7H25"/>
+        <path d="M3 14H25"/>
+        <path d="M3 21H25"/>
+      </svg>
+    </button>
+    <div id="links" inert>
+      <a href="search.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        Search
+      </a>
+      <a href="bookmark.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-5Z"/></svg>
+        Bookmark
+      </a>
+      <a href="download.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 16v3q0 2 2 2h14q2 0 2-2v-3"/></svg>
+        Download
+      </a>
+    </div>
+  </nav>
+  <script>
+    const menu = document.querySelector('.menu');
+    const button = menu.querySelector('button');
+    const links = menu.querySelector('#links');
+    function expand(open) {
+      button.setAttribute('aria-expanded', String(open));
+      links.inert = !open;
+    }
+    button.onclick = () => expand(links.inert);
+    menu.onkeydown = event => {
+      if (event.key === 'Escape') {
+        expand(false);
+        button.focus();
+      } else if (event.key === 'ArrowDown' && event.target === button) {
+        event.preventDefault();
+        expand(true);
+        links.firstElementChild.focus();
+      }
+    };
+    function closeOutside(event) {
+      if (!button.contains(event.target) && !links.contains(event.target)) expand(false);
+    }
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+  </script>
+</body>
+</html>

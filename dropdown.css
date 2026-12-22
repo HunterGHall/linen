@@ -1,0 +1,87 @@
+.dropdown {
+  position: relative;
+  width: min(248px, 90vw);
+  font: 500 16px/1.25 "Segoe UI", system-ui, sans-serif;
+  color: #161616;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.dropdown button, .dropdown [role=option] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.dropdown button {
+  width: 100%;
+  height: 56px;
+  padding: 0 18px 0 21px;
+  font: inherit;
+  background: #161616;
+  color: white;
+  border: none;
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 #333, 0 4px 8px #0001;
+  transition: background .18s;
+}
+.dropdown button:hover { background: #242424; }
+.dropdown button:focus-visible { outline: 2px solid #666; outline-offset: 4px; }
+.dropdown svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .36s cubic-bezier(.3,0,.15,1);
+}
+.dropdown [aria-expanded=true] svg { transform: rotate(180deg); }
+.dropdown [role=listbox] {
+  position: absolute;
+  inset: calc(100% + 10px) 0 auto;
+  padding: 6px;
+  isolation: isolate;
+  z-index: 1;
+}
+.dropdown [role=listbox]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 6px 24px #0001, 0 0 0 1px #0001;
+  transform-origin: top;
+  transition: transform .38s cubic-bezier(.2,.75,.25,1), opacity .18s;
+}
+.dropdown [inert]::before {
+  transform: scaleY(.1);
+  opacity: 0;
+  transition: transform .26s .06s ease-in-out, opacity .18s .11s;
+}
+.dropdown [role=option] {
+  padding: 0 15px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 15px;
+  transition: opacity .19s var(--delay, .06s), background .13s;
+}
+.dropdown [role=option]:nth-child(2) { --delay: .1s; }
+.dropdown [role=option]:nth-child(3) { --delay: .14s; }
+.dropdown [role=option]:nth-child(4) { --delay: .18s; }
+.dropdown [inert] [role=option] { opacity: 0; transition: opacity .12s; }
+.dropdown .active { background: #eee; }
+.dropdown [aria-selected=true]::after {
+  content: "";
+  width: 6px;
+  height: 12px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translate(-4px,-2px) rotate(45deg);
+}
+@media (max-height: 480px) {
+  .dropdown { margin-bottom: 200px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dropdown:not([data-motion="full"]) *,
+  .dropdown:not([data-motion="full"]) [role=listbox]::before { transition: none !important; }
+}

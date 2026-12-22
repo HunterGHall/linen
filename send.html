@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send buttons</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #fafafa;
+  }
+  main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+</style>
+<script defer src="send.js"></script>
+<body>
+  <main>
+    <send-button circle motion="full"></send-button>
+    <send-button motion="full"></send-button>
+  </main>
+</body>
+</html>

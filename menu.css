@@ -1,0 +1,97 @@
+.menu {
+  position: relative;
+  width: min(210px, 90vw);
+  color: white;
+  font: 500 15px/1 "Segoe UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu button, .menu #links::before {
+  background: #161616;
+  box-shadow: inset 0 1px 0 #333, 0 4px 8px #0001;
+}
+.menu button {
+  display: grid;
+  margin: auto;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  transition: transform .18s, background .18s;
+}
+.menu button:hover { background: #242424; }
+.menu button:active { transform: scale(.93); }
+.menu button:focus-visible { outline: 2px solid #555; outline-offset: 4px; }
+.menu svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.menu button path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: rotate .29s cubic-bezier(.4,0,.2,1),
+              translate .29s .09s cubic-bezier(.4,0,.2,1),
+              scale .22s .12s ease;
+}
+.menu [aria-expanded=true] path {
+  transition-delay: .09s, 0s, 0s;
+}
+.menu [aria-expanded=true] path:first-child { translate: 0 7px; rotate: 45deg; }
+.menu [aria-expanded=true] path:nth-child(2) { scale: 0 1; }
+.menu [aria-expanded=true] path:last-child { translate: 0 -7px; rotate: -45deg; }
+.menu #links {
+  position: absolute;
+  top: calc(100% + 14px);
+  inset-inline: 0;
+  padding: 7px;
+  isolation: isolate;
+}
+.menu #links::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 20px;
+  transform-origin: top center;
+  transform: translateY(-10px) scale(.42,.16);
+  opacity: 0;
+  transition: transform .33s .04s cubic-bezier(.45,0,.35,1), opacity .2s .14s ease;
+}
+.menu #links:not([inert])::before {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  transition: transform .48s cubic-bezier(.22,.68,.24,1), opacity .22s ease;
+}
+.menu a {
+  opacity: 0;
+  transition: opacity .14s ease;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 14px;
+  height: 44px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 13px;
+}
+.menu #links:not([inert]) a {
+  opacity: 1;
+  transition: opacity .23s .11s ease;
+}
+.menu #links:not([inert]) a:nth-child(2) { transition-delay: .17s; }
+.menu #links:not([inert]) a:nth-child(3) { transition-delay: .23s; }
+.menu a svg { width: 19px; height: 19px; }
+.menu a:hover, .menu a:focus-visible { background: #333; outline: none; }
+@media (max-height: 410px) {
+  .menu { margin-bottom: 164px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu:not([data-motion="full"]) *,
+  .menu:not([data-motion="full"]) #links::before { transition: none !important; }
+}

@@ -1,0 +1,22 @@
+# Linen
+
+- 01 · [Slide to Confirm](index.html)
+- 02 · [Download](download.html) — animation demo with simulated progress
+- 03 · [Temperature dial](temperature.html)
+- 04 · [Volume slider](volume.html)
+- 05 · [Send buttons](send.html) — circle and pill
+- 06 · [Toggle switch](toggle.html)
+- 07 · [Play / Pause](play-pause.html)
+- 08 · [Copy button](copy.html)
+- 09 · [Hold to Delete](hold-delete.html) — circle and pill, simulated deletion
+- 10 · [Search bar](search.html)
+- 11 · [Bookmark](bookmark.html)
+- 12 · [Loading spinner](spinner.html)
+- 13 · [Brightness slider](brightness.html)
+- 14 · [Checkbox](checkbox.html)
+- 15 · [Hamburger menu](menu.html)
+- 16 · [Like button](like.html)
+- 17 · [Dropdown](dropdown.html)
+- 18 · [Number stepper](stepper.html)
+- 19 · [Password visibility](password.html)
+- 20 · [Refresh button](refresh.html)

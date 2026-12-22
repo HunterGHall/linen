@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold to Delete</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #fafafa;
+  }
+  main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+  }
+</style>
+<script defer src="hold-delete.js"></script>
+<body>
+  <main>
+    <hold-delete circle motion="full"></hold-delete>
+    <hold-delete motion="full"></hold-delete>
+  </main>
+</body>
+</html>

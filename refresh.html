@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refresh button</title>
+<link rel="stylesheet" href="refresh.css">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #fafafa;
+  }
+</style>
+<body>
+  <button type="button" class="refresh" aria-label="Refresh" data-motion="full">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+      <g class="arrow">
+        <path pathLength="1" d="M24 16A10.2 10.2 0 1 1 22.8 8.8L24 11"/>
+        <path d="M24 4v7h-7"/>
+      </g>
+      <path class="check" pathLength="1" d="m4 14 6.5 6.5L24 7"/>
+    </svg>
+  </button>
+  <script>
+    const refresh = document.querySelector('.refresh');
+    refresh.onclick = async () => {
+      if (refresh.hasAttribute('aria-disabled')) return;
+      refresh.setAttribute('aria-disabled', 'true');
+      refresh.setAttribute('aria-label', 'Refreshing');
+      refresh.classList.add('busy');
+      // Simulate waiting for new data.
+      await new Promise(resolve => setTimeout(resolve, 1250));
+      refresh.classList.replace('busy', 'done');
+      refresh.setAttribute('aria-label', 'Refreshed');
+      setTimeout(() => {
+        refresh.classList.remove('done');
+        refresh.setAttribute('aria-label', 'Refresh');
+        refresh.removeAttribute('aria-disabled');
+      }, 1450);
+    };
+  </script>
+</body>
+</html>

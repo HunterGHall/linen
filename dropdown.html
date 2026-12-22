@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dropdown</title>
+<link rel="stylesheet" href="dropdown.css">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #fafafa;
+  }
+</style>
+<script defer src="dropdown.js"></script>
+<body>
+  <div class="dropdown" data-motion="full">
+    <button type="button" role="combobox" aria-label="Sort order" aria-expanded="false" aria-controls="orders">
+      <span>Newest first</span>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+    </button>
+    <div id="orders" role="listbox" aria-label="Sort order" inert>
+      <div role="option" id="newest" aria-selected="true">Newest first</div>
+      <div role="option" id="oldest" aria-selected="false">Oldest first</div>
+      <div role="option" id="az" aria-selected="false">A to Z</div>
+      <div role="option" id="za" aria-selected="false">Z to A</div>
+    </div>
+  </div>
+</body>
+</html>
