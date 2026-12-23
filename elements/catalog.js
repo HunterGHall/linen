@@ -58,5 +58,6 @@ const linenElements = [
   ['Share Button', 'share'],
   ['Tag Input', 'tags'],
   ['Color Picker', 'color'],
-  ['Image Compare', 'compare']
+  ['Image Compare', 'compare'],
+  ['File Drop Zone', 'drop']
 ];

@@ -68,3 +68,4 @@ To install, place this repository in a folder named `linen` under `~/.claude/ski
 - 58 · [Tag input](elements/tags.html)
 - 59 · [Color picker](elements/color.html) — ring and full-spectrum versions
 - 60 · [Image compare](elements/compare.html) — sample artwork
+- 61 · [File drop zone](elements/drop.html) — simulated upload
