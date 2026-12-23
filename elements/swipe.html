@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swipe to archive</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 16px;
+    padding: 0 16px;
+    background: #fafafa;
+    color: #666;
+    font: 14px "Segoe UI", system-ui, sans-serif;
+  }
+  swipe-list { width: min(360px, calc(100vw - 32px)); }
+  p { margin: 0; }
+  .restore {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 20px;
+    background: #161616;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+  }
+  .restore:focus-visible { outline: 2px solid #555; outline-offset: 4px; }
+  [hidden] { display: none; }
+</style>
+<script defer src="swipe.js"></script>
+<body>
+  <swipe-list motion="full">
+    <div data-title="Design review" data-detail="Notes from Thursday's session"></div>
+    <div data-title="Invoice 1042" data-detail="Due at the end of the month"></div>
+    <div data-title="Weekend plans" data-detail="Are we still on for Saturday?"></div>
+    <div data-title="Release checklist" data-detail="Three items left before shipping"></div>
+  </swipe-list>
+  <p role="status">Swipe left, or focus a row and press Delete</p>
+  <button class="restore" type="button" hidden>Restore all</button>
+  <script>
+    const list = document.querySelector('swipe-list');
+    const status = document.querySelector('p');
+    const restore = document.querySelector('.restore');
+    const hint = status.textContent;
+    list.addEventListener('archive', event => {
+      status.textContent = event.detail.title + ' archived';
+      restore.hidden = event.detail.remaining > 0;
+      if (!event.detail.remaining) restore.focus();
+    });
+    restore.onclick = () => {
+      list.restore();
+      restore.hidden = true;
+      status.textContent = hint;
+    };
+  </script>
+</body>
+</html>

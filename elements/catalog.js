@@ -49,5 +49,6 @@ const linenElements = [
   ['Undo / Redo', 'undo-redo'],
   ['Attach File', 'attach-file'],
   ['Light / Dark Mode', 'theme'],
-  ['One-Time Code', 'code']
+  ['One-Time Code', 'code'],
+  ['Swipe to Archive', 'swipe']
 ];

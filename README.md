@@ -59,3 +59,4 @@ To install, place this repository in a folder named `linen` under `~/.claude/ski
 - 49 · [Attach file](elements/attach-file.html) — local file selection
 - 50 · [Light / Dark mode](elements/theme.html)
 - 51 · [One-time code](elements/code.html) — simulated check
+- 52 · [Swipe to archive](elements/swipe.html) — sample rows
