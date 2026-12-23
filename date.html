@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated date picker</title>
+<link rel="stylesheet" href="date.css">
+<script defer src="date.js"></script>
+<body>
+  <main class="calendar" data-motion="full" aria-label="Choose a date">
+    <header>
+      <button aria-label="Previous month"><svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button>
+      <h1 aria-live="polite"></h1>
+      <button aria-label="Next month"><svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button>
+    </header>
+    <div class="week" aria-hidden="true">
+      <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+    </div>
+    <div class="days" role="group" aria-label="Dates"></div>
+    <footer>
+      <output aria-label="Selected date"></output>
+      <button>Today</button>
+    </footer>
+  </main>
+</body>
+</html>
