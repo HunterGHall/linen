@@ -40,5 +40,9 @@ const linenElements = [
   ['Connect to Phone', 'phone'],
   ['Settings Button', 'settings'],
   ['Settings Page Button', 'settings-link'],
-  ['AI Send Button', 'ai-send']
+  ['AI Send Button', 'ai-send'],
+  ['Contribution Grid', 'contributions'],
+  ['Notification Bell', 'bell'],
+  ['Microphone', 'microphone'],
+  ['Lock / Unlock', 'lock']
 ];

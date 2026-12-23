@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribution grid · Linen</title>
+<link rel="stylesheet" href="contributions.css">
+<script defer src="contributions.js"></script>
+<body>
+  <main class="activity">
+    <header>
+      <h1>Contributions</h1>
+      <div class="color">
+        <input type="color" aria-label="Choose grid color" value="#56d364">
+        <input type="text" aria-label="Hex color" value="#56D364" maxlength="7" spellcheck="false" autocomplete="off">
+      </div>
+    </header>
+    <div class="viewport">
+      <div class="months" aria-hidden="true"></div>
+      <div class="squares" role="group" aria-label="Daily contributions" aria-describedby="help"></div>
+    </div>
+    <footer>
+      <span id="help">Select a day to change its intensity.</span>
+      <div class="legend" aria-label="Activity scale">Less
+        <i></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i>
+        More
+      </div>
+    </footer>
+    <div class="tip" aria-hidden="true" hidden></div>
+  </main>
+</body>
+</html>

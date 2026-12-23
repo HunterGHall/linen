@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microphone · Linen</title>
+<style>
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #fafafa; }
+  button {
+    display: grid; place-items: center; width: 66px; height: 66px; border: 0; padding: 0;
+    border-radius: 50%; background: #161616; box-shadow: inset 0 1px 0 #333, 0 4px 8px #0001;
+    color: white; cursor: pointer; touch-action: manipulation; transition: transform .16s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:active { transform: scale(.93); }
+  button:focus-visible { outline: 2px solid #777; outline-offset: 4px; }
+  svg { width: 40px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+  .capsule { transition: width .32s, x .32s, fill-opacity .24s; fill: white; fill-opacity: 0; }
+  .cradle, .stand { transform-origin: center; transition: transform .24s, opacity .2s; }
+  .bar { transform-origin: center; transform: scaleY(0); transition: transform .3s; }
+  [aria-pressed=true] .capsule { x: 19px; width: 2px; fill-opacity: 1; }
+  [aria-pressed=true] .cradle { transform: translateY(-4px) scaleX(.2); opacity: 0; }
+  [aria-pressed=true] .stand { transform: translateY(-7px) scale(.3); opacity: 0; }
+  .core { transform-origin: center; transition: transform .3s; }
+  [aria-pressed=true] .core { transform: translateY(5px); }
+  [aria-pressed=true] .bar { transform: scaleY(1); }
+  .voice { transform-origin: center; }
+  [aria-pressed=true] .voice { animation: voice .78s var(--delay,0s) ease-in-out infinite alternate; }
+  @keyframes voice {
+    0% { transform: scaleY(.55); }
+    46% { transform: scaleY(1.12); }
+    100% { transform: scaleY(.72); }
+  }
+</style>
+<body>
+  <button type="button" aria-label="Microphone preview" aria-pressed="false">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <g class="core"><rect class="capsule" x="14" y="5" width="12" height="20" rx="6"/></g>
+      <path class="cradle" d="M10 18v2a10 10 0 0 0 20 0v-2"/>
+      <path class="stand" d="M20 30v5m-5 0h10"/>
+      <g class="bar" stroke-width="3.5">
+        <path class="voice" style="--delay:-.35s" d="M5 16v8"/>
+        <path class="voice" style="--delay:-.7s" d="M12.5 11v18"/>
+        <path class="voice" style="--delay:-.14s" d="M27.5 10v20"/>
+        <path class="voice" style="--delay:-.52s" d="M35 15v10"/>
+      </g>
+    </svg>
+  </button>
+  <script>
+    const microphone = document.querySelector('button');
+    microphone.onclick = () => microphone.setAttribute('aria-pressed', microphone.getAttribute('aria-pressed') !== 'true');
+  </script>
+</body>
+</html>
