@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undo / Redo · Linen</title>
+<link rel="stylesheet" href="undo-redo.css">
+<script defer src="undo-redo.js"></script>
+<body>
+  <main class="history" aria-label="Undo and redo demo" data-motion="full">
+    <div class="tiles" aria-hidden="true">
+      <i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i>
+    </div>
+    <div class="toolbar">
+      <div class="pair" role="group" aria-label="Edit history">
+        <button type="button" id="undo" aria-label="Undo" aria-keyshortcuts="Control+Z Meta+Z">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path id="arrow" d="M8 3 3 8l5 5M3 8h10a6 6 0 0 1 0 12H8"/>
+            <use class="trace" href="#arrow"/>
+          </svg>
+        </button>
+        <button type="button" id="redo" aria-label="Redo" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#arrow" transform="translate(24 0) scale(-1 1)"/>
+            <use class="trace" href="#arrow" transform="translate(24 0) scale(-1 1)"/>
+          </svg>
+        </button>
+      </div>
+      <button type="button" id="remove" aria-label="Remove tile">−</button>
+      <button type="button" id="add" aria-label="Add tile">+</button>
+    </div>
+    <output aria-live="polite">2 of 5 tiles</output>
+  </main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #fafafa;
+  color: #161616;
+  font: 500 15px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+.history { width: min(288px, 92vw); }
+.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.tiles i {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 13px;
+  background: #ebebeb;
+}
+.tiles b {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #161616;
+  opacity: 0;
+  transform: scale(.6);
+  transition: transform .32s cubic-bezier(.2,.85,.28,1.22), opacity .2s;
+}
+.tiles .filled b { opacity: 1; transform: none; }
+.toolbar { display: flex; gap: 6px; margin-top: 16px; }
+.pair { display: flex; gap: 2px; padding: 3px; border-radius: 28px; background: #161616; margin-right: auto; }
+.toolbar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: #ebebeb;
+  color: inherit;
+  font: 500 22px/1 system-ui, sans-serif;
+}
+.toolbar > button { align-self: center; }
+.pair button { background: transparent; color: white; }
+.toolbar button:focus-visible { outline: 2px solid #888; outline-offset: 2px; }
+.toolbar button[aria-disabled=true] { opacity: .43; cursor: default; }
+@media (hover:hover) {
+  .toolbar > button[aria-disabled=false]:hover { background: #ddd; }
+  .pair button[aria-disabled=false]:hover { background: #333; }
+}
+.pair svg {
+  width: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pair .trace { opacity: 0; }
+.history output { display: block; margin-top: 10px; font-size: 13px; color: #646464; }
+@media (prefers-reduced-motion: reduce) {
+  .history:not([data-motion="full"]) .tiles b { transition: none; }
+}
