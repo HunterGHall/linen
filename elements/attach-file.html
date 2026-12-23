@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attach file · Linen</title>
+<link rel="stylesheet" href="attach-file.css">
+<script defer src="attach-file.js"></script>
+<body>
+  <main>
+    <div class="attachment" data-motion="full">
+      <input type="file" hidden>
+      <button class="pick" type="button" aria-label="Attach file">
+        <span class="clip" aria-hidden="true"></span>
+      </button>
+      <div class="reveal" inert>
+        <div class="chip">
+          <span class="filename"></span>
+          <button class="remove" type="button" aria-label="Remove attachment"></button>
+        </div>
+      </div>
+    </div>
+    <div class="status" role="status"></div>
+  </main>
+</body>
+</html>
