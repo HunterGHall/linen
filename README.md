@@ -1,5 +1,13 @@
 # Linen
 
+## Agent skill
+
+Use Linen in Claude Code or Codex to find a component and adapt it to your project. For example, ask Claude Code `/linen Add the lock toggle to the toolbar` or ask Codex `$linen Add the lock toggle to the toolbar`.
+
+To install, place this repository in a folder named `linen` under `~/.claude/skills/` for Claude Code or `~/.agents/skills/` for Codex. You can also link both locations to the same checkout. Keep `SKILL.md`, `README.md`, and `elements/` together. Start a fresh session after installation.
+
+## Components
+
 - 01 · [Slide to Confirm](elements/index.html)
 - 02 · [Download](elements/download.html) — animation demo with simulated progress
 - 03 · [Temperature dial](elements/temperature.html)
