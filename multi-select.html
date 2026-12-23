@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated multi-select</title>
+<link rel="stylesheet" href="multi-select.css">
+<script defer src="multi-select.js"></script>
+<body>
+  <main class="multi" data-motion="full">
+    <div class="field">
+      <div class="tags"></div>
+      <button class="toggle" aria-label="Choose topics" aria-expanded="false" aria-controls="topics">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+      </button>
+    </div>
+    <div id="topics" role="group" aria-label="Topics" inert>
+      <label><input type="checkbox" name="topics" value="Design" checked>Design</label>
+      <label><input type="checkbox" name="topics" value="Motion" checked>Motion</label>
+      <label><input type="checkbox" name="topics" value="Code">Code</label>
+      <label><input type="checkbox" name="topics" value="Type">Type</label>
+      <label><input type="checkbox" name="topics" value="Layout">Layout</label>
+    </div>
+  </main>
+</body>
+</html>
