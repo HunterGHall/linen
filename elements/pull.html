@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull to refresh</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 20px;
+    padding: 16px;
+    box-sizing: border-box;
+    background: #fafafa;
+    color: #666;
+    font: 14px "Segoe UI", system-ui, sans-serif;
+  }
+  pull-refresh { width: min(340px, calc(100vw - 32px)); }
+  p { margin: 0; }
+  .row { overflow: hidden; }
+  .row div { margin-bottom: 8px; padding: 12px 16px; border-radius: 16px; background: #ffffff12; color: white; }
+  .row small { display: block; color: #999; }
+</style>
+<script defer src="pull.js"></script>
+<body>
+  <pull-refresh motion="full"></pull-refresh>
+  <p>Drag the list down to refresh</p>
+  <script>
+    const list = document.querySelector('pull-refresh');
+    const row = (title, detail) => {
+      const item = document.createElement('div');
+      item.className = 'row';
+      const card = document.createElement('div');
+      const small = document.createElement('small');
+      card.textContent = title;
+      small.textContent = detail;
+      card.append(small);
+      item.append(card);
+      return item;
+    };
+    [['Design review', 'Notes from the session'], ['Invoice 1042', 'Due at the end of the month'],
+     ['Weekend plans', 'Are we still on?'], ['Release checklist', 'Three items left'],
+     ['Lunch on Friday', 'New place by the station'], ['Photo backup', 'Finished last night']]
+      .forEach(([title, detail]) => list.append(row(title, detail)));
+    const fresh = [['New comment', 'On your prototype'], ['Package shipped', 'Arriving tomorrow'], ['Meeting moved', 'Now at half past two']];
+    let next = 0;
+    // Simulated fetch: add real data, then call complete().
+    list.addEventListener('refresh', event => {
+      setTimeout(() => {
+        const item = row(...fresh[next++ % fresh.length]);
+        list.prepend(item);
+        item.animate([{height: '0px', opacity: 0}, {height: item.offsetHeight + 'px', opacity: 1}],
+          {duration: 320, easing: 'cubic-bezier(.25,.8,.25,1)'});
+        event.detail.complete();
+      }, 1400);
+    });
+  </script>
+</body>
+</html>
