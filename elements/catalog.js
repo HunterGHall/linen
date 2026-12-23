@@ -45,5 +45,7 @@ const linenElements = [
   ['Notification Bell', 'bell'],
   ['Microphone', 'microphone'],
   ['Lock / Unlock', 'lock'],
-  ['Run File Button', 'run-file']
+  ['Run File Button', 'run-file'],
+  ['Undo / Redo', 'undo-redo'],
+  ['Attach File', 'attach-file']
 ];
