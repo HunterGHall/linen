@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star rating</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 20px;
+    padding: 0 12px;
+    background: #fafafa;
+    color: #666;
+    font: 14px "Segoe UI", system-ui, sans-serif;
+  }
+  p { margin: 0; }
+</style>
+<script defer src="rating.js"></script>
+<body>
+  <star-rating motion="full"></star-rating>
+  <p role="status">No rating</p>
+  <script>
+    const rating = document.querySelector('star-rating');
+    const status = document.querySelector('p');
+    rating.addEventListener('change', event => {
+      status.textContent = event.detail.value ? event.detail.value + ' of 5' : 'No rating';
+    });
+  </script>
+</body>
+</html>
