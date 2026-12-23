@@ -64,3 +64,7 @@ To install, place this repository in a folder named `linen` under `~/.claude/ski
 - 54 · [Drag to reorder](elements/reorder.html) — sample rows
 - 55 · [Add to cart](elements/cart.html) — drop-in and contained versions
 - 56 · [Timer](elements/timer.html)
+- 57 · [Share button](elements/share.html)
+- 58 · [Tag input](elements/tags.html)
+- 59 · [Color picker](elements/color.html) — ring and full-spectrum versions
+- 60 · [Image compare](elements/compare.html) — sample artwork

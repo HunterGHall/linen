@@ -54,5 +54,9 @@ const linenElements = [
   ['Star Rating', 'rating'],
   ['Drag to Reorder', 'reorder'],
   ['Add to Cart', 'cart'],
-  ['Timer', 'timer']
+  ['Timer', 'timer'],
+  ['Share Button', 'share'],
+  ['Tag Input', 'tags'],
+  ['Color Picker', 'color'],
+  ['Image Compare', 'compare']
 ];
