@@ -60,3 +60,7 @@ To install, place this repository in a folder named `linen` under `~/.claude/ski
 - 50 · [Light / Dark mode](elements/theme.html)
 - 51 · [One-time code](elements/code.html) — simulated check
 - 52 · [Swipe to archive](elements/swipe.html) — sample rows
+- 53 · [Star rating](elements/rating.html)
+- 54 · [Drag to reorder](elements/reorder.html) — sample rows
+- 55 · [Add to cart](elements/cart.html) — drop-in and contained versions
+- 56 · [Timer](elements/timer.html)

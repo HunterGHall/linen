@@ -50,5 +50,9 @@ const linenElements = [
   ['Attach File', 'attach-file'],
   ['Light / Dark Mode', 'theme'],
   ['One-Time Code', 'code'],
-  ['Swipe to Archive', 'swipe']
+  ['Swipe to Archive', 'swipe'],
+  ['Star Rating', 'rating'],
+  ['Drag to Reorder', 'reorder'],
+  ['Add to Cart', 'cart'],
+  ['Timer', 'timer']
 ];
