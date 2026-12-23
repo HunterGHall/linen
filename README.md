@@ -75,3 +75,7 @@ To install, place this repository in a folder named `linen` under `~/.claude/ski
 - 65 · [Breadcrumbs](elements/crumbs.html)
 - 66 · [Avatar stack](elements/avatars.html) — sample people
 - 67 · [Fullscreen button](elements/fullscreen.html)
+
+## Chat app
+
+[Chat](chat/index.html) is a sample AI chat built from Linen pieces: past chats, a side dial, a message box and a settings page. Everything it needs is in `chat/`, and its replies are simulated.

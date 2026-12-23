@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat</title>
+<style>
+  body {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 40px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #181919;
+    color-scheme: dark;
+    color: #e4e5e6;
+    font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+  }
+  chat-list { grid-row: span 2; }
+  .empty { margin: 30vh 0 0; text-align: center; color: #75787b; }
+  chat-dial { grid-row: span 2; padding: 16px 0; box-sizing: border-box; }
+  /* Same column as the chat: --bar is the width of the chat's scrollbar. */
+  chat-composer { width: min(620px, calc(100% - 48px - var(--bar, 0px))); margin: 0 auto; padding-bottom: 20px; translate: calc(var(--bar, 0px) / -2); }
+  h2, p { white-space: pre-wrap; overflow-wrap: anywhere; }
+  main { overflow-y: auto; padding: 24px 24px 60vh; }
+  section { max-width: 620px; margin: 0 auto 32px; }
+  h2 { width: fit-content; max-width: 85%; margin: 0 0 12px auto; padding: 8px 14px; border-radius: 16px; background: #2c2d2f; font: inherit; }
+  p { margin: 0; color: #b9bcbe; }
+  section copy-button { margin: 6px 0 0 -7px; }
+  section copy-button[hidden], .no-copy section copy-button { display: none; }
+  chat-dial.off { width: 0; visibility: hidden; }
+  /* The settings page, laid out like Linen's. */
+  .settings { position: fixed; inset: 0; z-index: 50; overflow-y: auto; background: #181919; animation: reveal .38s cubic-bezier(.22,.8,.24,1); }
+  .settings[hidden] { display: none; }
+  @keyframes reveal { from { opacity: 0; translate: 20px; } }
+  .settings div { width: min(440px, 88vw); margin: clamp(30px, 12vh, 120px) auto 40px; }
+  .settings header { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+  .settings h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -.04em; }
+  .back { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fafafa; color: #181919; cursor: pointer; transition: transform .2s; }
+  .back svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+  .back:hover svg { transform: translateX(-2px); }
+  .back:active { transform: scale(.92); }
+  .back:focus-visible { outline: 2px solid #888; outline-offset: 4px; }
+  .settings label { display: flex; align-items: center; justify-content: space-between; height: 68px; border-top: 1px solid #383838; cursor: pointer; user-select: none; }
+  .settings label:last-child { border-bottom: 1px solid #383838; }
+  .settings .toggle { flex: none; zoom: .55; background: #55585a; }
+  .settings .toggle:checked { background: #fafafa; }
+  .settings .toggle:checked::before { background: #181919; }
+</style>
+<link rel="stylesheet" href="toggle.css">
+<script defer src="dial.js"></script>
+<script defer src="composer.js"></script>
+<script defer src="copy.js"></script>
+<script defer src="hold-delete.js"></script>
+<script defer src="chats.js"></script>
+<body>
+  <chat-list motion="full"></chat-list>
+  <chat-dial motion="full"></chat-dial>
+  <main></main>
+  <chat-composer motion="full"></chat-composer>
+  <aside class="settings" aria-label="Settings" hidden>
+    <div>
+      <header>
+        <button class="back" type="button" aria-label="Back to chats">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        </button>
+        <h1>Settings</h1>
+      </header>
+      <label>Chat dial<input class="toggle" type="checkbox" role="switch" data-name="dial" data-motion="full" checked></label>
+      <label>Copy buttons<input class="toggle" type="checkbox" role="switch" data-name="copy" data-motion="full" checked></label>
+      <label>Enter to send<input class="toggle" type="checkbox" role="switch" data-name="enter" data-motion="full" checked></label>
+    </div>
+  </aside>
+  <script>
+    // Sample conversation. In a real app, pass one item per exchange.
+    const samples = [
+      ['Can you plan a weekend by the lake?', 'Start early on Saturday, walk the north shore before it gets busy, and book the small cabin for one night.'],
+      ['What should I pack?', 'Layers, a rain shell and shoes you do not mind getting wet. The mornings are cold even in summer.'],
+      ['Find a good breakfast spot', 'There is a cafe by the boathouse that opens at seven and does fresh bread.'],
+      ['Draft a note to the others', 'Here is a short note with the time, the meeting place and what to bring.'],
+      ['Make it friendlier', 'Softened the opening and ended with a question, so people feel free to suggest changes.'],
+      ['How long is the drive?', 'About two hours with light traffic. Leaving before eight avoids the slow stretch near the bridge.']
+    ];
+    // Sample history: each chat keeps its own exchanges.
+    const make = (id, title, group, length, from) => ({
+      id, title, group,
+      items: Array.from({length}, (_, i) => {
+        const [question, text] = samples[(i + from) % samples.length];
+        return {title: question, text, saved: id === 1 && i === 9};
+      })
+    });
+    const history = [
+      make(1, 'Weekend by the lake', 'Today', 48, 0),
+      make(2, 'Packing list', 'Today', 6, 1),
+      make(3, 'Breakfast spots', 'Yesterday', 8, 2),
+      make(4, 'Note to the others', 'Earlier', 4, 3),
+      make(5, 'The drive up', 'Earlier', 5, 5)
+    ];
+    let chat = history[0], nextId = 6;
+    const dial = document.querySelector('chat-dial');
+    const main = document.querySelector('main');
+    const render = item => {
+      const section = document.createElement('section');
+      const question = document.createElement('h2');
+      const answer = document.createElement('p');
+      question.textContent = item.title;
+      answer.textContent = item.text;
+      const copy = document.createElement('copy-button');
+      copy.setAttribute('small', '');
+      copy.setAttribute('motion', 'full');
+      copy.setAttribute('text', item.text);
+      // Nothing to copy until the reply has arrived.
+      copy.hidden = item.text === '…' || Boolean(item.stopped);
+      section.append(question, answer, copy);
+      return section;
+    };
+    // The tick for the exchange at the top of the chat is marked as you scroll.
+    const follow = () => {
+      const line = main.getBoundingClientRect().top + 24;
+      dial.current = [...main.querySelectorAll('section')].findIndex(section => section.getBoundingClientRect().bottom > line);
+    };
+    const list = document.querySelector('chat-list');
+    const composer = document.querySelector('chat-composer');
+    const show = () => {
+      const hint = document.createElement('p');
+      hint.className = 'empty';
+      hint.textContent = 'Send a message to start this chat.';
+      main.replaceChildren(...(chat.items.length ? chat.items.map(render) : [hint]));
+      main.scrollTop = 0;
+      document.body.style.setProperty('--bar', main.offsetWidth - main.clientWidth + 'px');
+      dial.items = chat.items;
+      list.active = chat.id;
+      follow();
+    };
+
+    let reply, stopReply;
+    composer.addEventListener('stop', () => stopReply?.());
+    // A sent message becomes a new exchange, with its own tick on the dial.
+    composer.addEventListener('send', event => {
+      const sentIn = chat;
+      const item = {title: event.detail.text, text: '…', saved: false};
+      if (!sentIn.items.length) {
+        sentIn.title = item.title.split('\n')[0];
+        list.chats = history;
+      }
+      sentIn.items.push(item);
+      show();
+      main.querySelector('section:last-of-type').scrollIntoView({behavior: 'smooth', block: 'start'});
+      // Simulated reply: put the real response here.
+      const answer = (text, complete = true) => {
+        clearTimeout(reply);
+        stopReply = null;
+        item.text = text;
+        item.stopped = !complete;
+        // The reply lands in the chat it was asked in, even if you have moved on.
+        if (chat !== sentIn) return;
+        const index = sentIn.items.indexOf(item);
+        const section = main.querySelectorAll('section')[index];
+        section.querySelector('p').textContent = text;
+        const copy = section.querySelector('copy-button');
+        copy.setAttribute('text', text);
+        copy.hidden = !complete;
+        dial.items = sentIn.items;
+        follow();
+      };
+      stopReply = () => answer('Reply stopped.', false);
+      reply = setTimeout(() => {
+        answer('This is a sample reply. Connect the box to your model to get a real one.');
+        composer.done();
+      }, 2600);
+    });
+
+    Promise.all(['chat-dial', 'chat-list'].map(name => customElements.whenDefined(name))).then(() => {
+      list.chats = history;
+      show();
+      // Settings are remembered in this browser.
+      const saved = JSON.parse(localStorage.getItem('linen-chat-settings') || '{}');
+      const apply = () => {
+        dial.classList.toggle('off', saved.dial === false);
+        document.body.classList.toggle('no-copy', saved.copy === false);
+        composer.setAttribute('enter', saved.enter === false ? 'newline' : 'send');
+      };
+      const page = document.querySelector('.settings');
+      page.querySelectorAll('input').forEach(input => { input.checked = saved[input.dataset.name] ?? true; });
+      apply();
+      page.addEventListener('change', event => {
+        saved[event.target.dataset.name] = event.target.checked;
+        localStorage.setItem('linen-chat-settings', JSON.stringify(saved));
+        apply();
+      });
+      // The page has its own address, so the browser's Back button closes it too.
+      let visited = false;
+      const route = () => {
+        const open = location.hash === '#settings';
+        if (page.hidden !== open) return;
+        page.hidden = !open;
+        [list, dial, main, composer].forEach(part => { part.inert = open; });
+        if (open) page.querySelector('.back').focus({focusVisible: false});
+        else list.shadowRoot.querySelector('.gear').focus({focusVisible: false});
+      };
+      list.addEventListener('settings', () => { visited = true; location.hash = 'settings'; });
+      const leave = () => {
+        if (visited) window.history.back();
+        else { window.history.replaceState(null, '', location.pathname); route(); }
+      };
+      page.querySelector('.back').onclick = leave;
+      page.addEventListener('keydown', event => { if (event.key === 'Escape') leave(); });
+      window.addEventListener('hashchange', route);
+      route();
+      main.addEventListener('scroll', follow, {passive: true});
+      list.addEventListener('select', event => {
+        chat = history.find(entry => entry.id === event.detail.id);
+        show();
+      });
+      list.addEventListener('new', () => {
+        if (chat.items.length) {
+          const empty = history.find(entry => !entry.items.length);
+          chat = empty || {id: nextId++, title: 'New chat', group: 'Today', items: []};
+          if (!empty) history.unshift(chat);
+          list.chats = history;
+          show();
+        }
+        composer.shadowRoot.querySelector('textarea').focus();
+      });
+      list.addEventListener('rename', event => {
+        history.find(entry => entry.id === event.detail.id).title = event.detail.title;
+        list.chats = history;
+      });
+      list.addEventListener('delete', event => {
+        history.splice(history.findIndex(entry => entry.id === event.detail.id), 1);
+        if (!history.length) history.push({id: nextId++, title: 'New chat', group: 'Today', items: []});
+        list.chats = history;
+        if (chat.id === event.detail.id) {
+          chat = history[0];
+          show();
+        }
+      });
+      dial.addEventListener('bookmark', event => {
+        chat.items[event.detail.index].saved = event.detail.saved;
+      });
+      dial.addEventListener('jump', event => {
+        main.querySelectorAll('section')[event.detail.index].scrollIntoView({
+          behavior: event.detail.scrubbing ? 'instant' : 'smooth', block: 'start'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
