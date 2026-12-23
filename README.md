@@ -54,3 +54,4 @@ To install, place this repository in a folder named `linen` under `~/.claude/ski
 - 44 · [Notification bell](elements/bell.html)
 - 45 · [Microphone](elements/microphone.html) — simulated waveform
 - 46 · [Lock / Unlock](elements/lock.html)
+- 47 · [Run file button](elements/run-file.html) — simulated execution

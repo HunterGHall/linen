@@ -44,5 +44,6 @@ const linenElements = [
   ['Contribution Grid', 'contributions'],
   ['Notification Bell', 'bell'],
   ['Microphone', 'microphone'],
-  ['Lock / Unlock', 'lock']
+  ['Lock / Unlock', 'lock'],
+  ['Run File Button', 'run-file']
 ];

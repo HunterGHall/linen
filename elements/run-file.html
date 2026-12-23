@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run file · Linen</title>
+<style>
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #fafafa; }
+  button {
+    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    gap: 12px; width: 154px; height: 58px; padding: 0; border: 0; border-radius: 30px;
+    background: #161616; color: white; font: 500 16px/1 "Segoe UI", system-ui, sans-serif;
+    box-shadow: inset 0 1px 0 #333, 0 4px 8px #0001; cursor: pointer;
+    transition: transform .16s; touch-action: manipulation;
+  }
+  button:active { transform: scale(.96); }
+  button:focus-visible { outline: 2px solid #777; outline-offset: 4px; }
+  button[aria-disabled=true] { cursor: default; }
+  svg { width: 26px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  span { width: 64px; text-align: left; }
+  .play { fill: white; transition: opacity .18s, transform .25s; }
+  [data-state=running] .play, [data-state=done] .play { opacity: 0; transform: translateX(5px); }
+  .lines, .tick { opacity: 0; }
+  [data-state=running] .lines { opacity: 1; stroke-dasharray: 1; animation: execute .72s ease-in-out infinite alternate; }
+  @keyframes execute { from { stroke-dashoffset: .9; } to { stroke-dashoffset: 0; } }
+  [data-state=done] .tick { opacity: 1; stroke-dasharray: 1; animation: draw .3s ease-out; }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    button, .play, button[data-state] svg * { transition: none; animation: none; }
+  }
+</style>
+<body>
+  <button type="button" data-state="idle">
+    <svg viewBox="0 0 26 28" aria-hidden="true">
+      <path d="M5 2h10l6 6v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM15 2v6h6"/>
+      <path class="play" d="m9 12 6 4-6 4Z"/>
+      <g class="lines"><path pathLength="1" d="M7 13h10"/><path pathLength="1" d="M7 17h7"/><path pathLength="1" d="M7 21h4"/></g>
+      <path class="tick" pathLength="1" d="m7 17 3.5 3.5 7-8"/>
+    </svg>
+    <span aria-live="polite">Run file</span>
+  </button>
+  <script>
+    const button = document.querySelector('button');
+    const label = button.querySelector('span');
+    button.onclick = () => {
+      if (button.dataset.state !== 'idle') return;
+      button.dataset.state = 'running';
+      button.setAttribute('aria-disabled', 'true');
+      label.textContent = 'Running…';
+      setTimeout(() => {
+        button.dataset.state = 'done';
+        label.textContent = 'Finished';
+        setTimeout(() => {
+          button.dataset.state = 'idle';
+          button.removeAttribute('aria-disabled');
+          label.textContent = 'Run file';
+        }, 1200);
+      }, 1600);
+    };
+  </script>
+</body>
+</html>
