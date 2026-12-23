@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color picker</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 150px;
+    background: #fafafa;
+    color: #666;
+    font: 14px "Segoe UI", system-ui, sans-serif;
+  }
+  p { margin: 0; }
+  .pickers { display: flex; gap: 140px; }
+</style>
+<script defer src="color.js"></script>
+<script defer src="spectrum.js"></script>
+<body>
+  <div class="pickers">
+    <color-picker motion="full"></color-picker>
+    <spectrum-picker motion="full"></spectrum-picker>
+  </div>
+  <p role="status">Blue #3b82f6</p>
+  <script>
+    const picker = document.querySelector('color-picker');
+    const status = document.querySelector('p');
+    picker.addEventListener('change', event => {
+      status.textContent = event.detail.name + ' ' + event.detail.value;
+    });
+    document.querySelector('spectrum-picker').addEventListener('input', event => {
+      status.textContent = 'Custom ' + event.detail.value;
+    });
+  </script>
+</body>
+</html>
