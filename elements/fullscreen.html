@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fullscreen button</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #fafafa;
+  }
+  .viewer {
+    position: relative;
+    width: min(480px, calc(100vw - 32px));
+    aspect-ratio: 32 / 21;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #161616;
+  }
+  .viewer img { width: 100%; height: 100%; object-fit: contain; }
+  .viewer fullscreen-button { position: absolute; right: 12px; bottom: 12px; }
+  .viewer:fullscreen { width: 100%; border-radius: 0; }
+</style>
+<script defer src="fullscreen.js"></script>
+<body>
+  <div class="viewer">
+    <img src="compare-after.svg" alt="Mountain lake at dusk">
+    <fullscreen-button target=".viewer" motion="full"></fullscreen-button>
+  </div>
+</body>
+</html>

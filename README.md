@@ -69,3 +69,9 @@ To install, place this repository in a folder named `linen` under `~/.claude/ski
 - 59 · [Color picker](elements/color.html) — ring and full-spectrum versions
 - 60 · [Image compare](elements/compare.html) — sample artwork
 - 61 · [File drop zone](elements/drop.html) — simulated upload
+- 62 · [Typing indicator](elements/typing.html) — simulated messages
+- 63 · [Skeleton loader](elements/skeleton.html) — simulated load
+- 64 · [Pull to refresh](elements/pull.html) — simulated fetch
+- 65 · [Breadcrumbs](elements/crumbs.html)
+- 66 · [Avatar stack](elements/avatars.html) — sample people
+- 67 · [Fullscreen button](elements/fullscreen.html)

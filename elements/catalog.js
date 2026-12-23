@@ -59,5 +59,11 @@ const linenElements = [
   ['Tag Input', 'tags'],
   ['Color Picker', 'color'],
   ['Image Compare', 'compare'],
-  ['File Drop Zone', 'drop']
+  ['File Drop Zone', 'drop'],
+  ['Typing Indicator', 'typing'],
+  ['Skeleton Loader', 'skeleton'],
+  ['Pull to Refresh', 'pull'],
+  ['Breadcrumbs', 'crumbs'],
+  ['Avatar Stack', 'avatars'],
+  ['Fullscreen Button', 'fullscreen']
 ];
