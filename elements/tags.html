@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag input</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 20px;
+    padding: 0 16px;
+    background: #fafafa;
+    color: #666;
+    font: 14px "Segoe UI", system-ui, sans-serif;
+  }
+  tag-input { width: min(360px, calc(100vw - 32px)); }
+  p { margin: 0; }
+</style>
+<script defer src="tags.js"></script>
+<body>
+  <tag-input tags="Design,Motion" motion="full"></tag-input>
+  <p>Press Enter or comma to add, Backspace to remove</p>
+</body>
+</html>
