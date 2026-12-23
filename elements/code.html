@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-time code</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 20px;
+    padding: 0 12px;
+    background: #fafafa;
+    color: #666;
+    font: 14px "Segoe UI", system-ui, sans-serif;
+  }
+  p { margin: 0; }
+</style>
+<script defer src="code.js"></script>
+<body>
+  <code-input motion="full"></code-input>
+  <p role="status">Demo code: 123456</p>
+  <script>
+    const field = document.querySelector('code-input');
+    const status = document.querySelector('p');
+    let reset;
+    // Simulated check: replace with a server request in a real project.
+    field.addEventListener('complete', event => {
+      const correct = event.detail.code === '123456';
+      field.setAttribute('state', correct ? 'success' : 'error');
+      status.textContent = correct ? 'Code accepted' : 'Wrong code, try again';
+      clearTimeout(reset);
+      reset = setTimeout(() => {
+        // Keep anything the user has edited in the meantime.
+        if (field.value === event.detail.code) field.clear();
+        status.textContent = 'Demo code: 123456';
+      }, correct ? 1800 : 900);
+    });
+  </script>
+</body>
+</html>

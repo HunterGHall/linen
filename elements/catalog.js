@@ -48,5 +48,6 @@ const linenElements = [
   ['Run File Button', 'run-file'],
   ['Undo / Redo', 'undo-redo'],
   ['Attach File', 'attach-file'],
-  ['Light / Dark Mode', 'theme']
+  ['Light / Dark Mode', 'theme'],
+  ['One-Time Code', 'code']
 ];
