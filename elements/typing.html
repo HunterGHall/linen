@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing indicator</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 20px;
+    background: #fafafa;
+  }
+  .chat {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 8px;
+    width: min(320px, calc(100vw - 32px));
+    height: 260px;
+  }
+  .replay {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 20px;
+    background: #161616;
+    color: white;
+    font: 14px "Segoe UI", system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .replay:focus-visible { outline: 2px solid #555; outline-offset: 4px; }
+</style>
+<script defer src="typing.js"></script>
+<body>
+  <div class="chat"></div>
+  <button class="replay" type="button">Replay</button>
+  <script>
+    // Simulated conversation: call send() when a real message arrives.
+    const chat = document.querySelector('.chat');
+    const messages = ['Hey!', 'Are we still on for Saturday?', 'I found a place by the lake that does a really good breakfast.'];
+    let timers = [];
+    function play() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      chat.replaceChildren();
+      messages.forEach((message, i) => {
+        let bubble;
+        timers.push(setTimeout(() => {
+          bubble = document.createElement('typing-bubble');
+          bubble.setAttribute('motion', 'full');
+          chat.append(bubble);
+        }, i * 2400 + 200));
+        timers.push(setTimeout(() => bubble.send(message), i * 2400 + 1800));
+      });
+    }
+    document.querySelector('.replay').onclick = play;
+    customElements.whenDefined('typing-bubble').then(play);
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skeleton loader</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 20px;
+    padding: 16px;
+    box-sizing: border-box;
+    background: #fafafa;
+  }
+  skeleton-card { width: min(340px, calc(100vw - 32px)); }
+  .avatar { display: grid; place-items: center; background: #8a6aa8; color: white; font-weight: 600; }
+  .replay {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 20px;
+    background: #161616;
+    color: white;
+    font: 14px "Segoe UI", system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .replay:focus-visible { outline: 2px solid #555; outline-offset: 4px; }
+</style>
+<script defer src="skeleton.js"></script>
+<body>
+  <skeleton-card motion="full">
+    <span slot="avatar" class="avatar">MK</span>
+    <p slot="title">Morning at the lake</p>
+    <p slot="meta">2 minutes ago</p>
+    <img slot="media" src="compare-after.svg" alt="Mountain lake at dusk">
+    <p slot="body">Got there before anyone else. The water was completely still, and the light on the peaks lasted about ten minutes.</p>
+  </skeleton-card>
+  <button class="replay" type="button">Replay</button>
+  <script>
+    // Simulated load: set "loaded" when real data arrives.
+    const card = document.querySelector('skeleton-card');
+    let timer;
+    function play() {
+      clearTimeout(timer);
+      card.removeAttribute('loaded');
+      timer = setTimeout(() => card.setAttribute('loaded', ''), 2200);
+    }
+    document.querySelector('.replay').onclick = play;
+    play();
+  </script>
+</body>
+</html>
