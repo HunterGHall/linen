@@ -1,0 +1,105 @@
+.trigger, .sheet {
+  font: 500 16px/1.4 "Segoe UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.trigger, .sheet button {
+  display: grid;
+  place-items: center;
+  border-radius: 30px;
+  border: 0;
+  cursor: pointer;
+  transition: transform .16s, background .18s;
+}
+.trigger {
+  padding: 0 26px;
+  height: 54px;
+  background: #161616;
+  color: white;
+  box-shadow: inset 0 1px 0 #333, 0 4px 8px #0001;
+}
+.trigger:hover { background: #282828; }
+.trigger:active, .sheet button:active { transform: scale(.95); }
+.trigger:focus-visible, .sheet :focus-visible { outline: 2px solid #777; outline-offset: 2px; }
+body:has(.sheet[open]) { overflow: hidden; }
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: min(100%, 460px);
+  max-width: none;
+  max-height: 95dvh;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 28px 28px 0 0;
+  padding: 0 14px max(20px, env(safe-area-inset-bottom));
+  background: white;
+  color: #161616;
+  box-shadow: 0 -8px 36px #0001;
+  transform: translateY(100%);
+  transition: transform .31s cubic-bezier(.45,0,.75,.4),
+              overlay .31s allow-discrete, display .31s allow-discrete;
+}
+.sheet::backdrop {
+  background: rgb(0 0 0 / 32%);
+  opacity: 0;
+  transition: opacity .31s, overlay .31s allow-discrete, display .31s allow-discrete;
+}
+.sheet[open] {
+  transform: translateY(var(--drag, 0px));
+  transition: transform .46s cubic-bezier(.2,.84,.24,1);
+}
+.sheet[open]::backdrop { opacity: 1; }
+@starting-style {
+  .sheet[open] { transform: translateY(100%); }
+  .sheet[open]::backdrop { opacity: 0; }
+}
+.sheet.dragging { transition: none; }
+.sheet header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 0 12px 12px;
+  border-bottom: 1px solid #eee;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.sheet.dragging header { cursor: grabbing; }
+.sheet header::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: calc(50% - 20px);
+  width: 40px;
+  height: 4px;
+  background: #ccc;
+  border-radius: 4px;
+}
+.sheet h1 { margin: 0; font-size: 21px; letter-spacing: -.025em; font-weight: 600; }
+.sheet button { width: 44px; height: 44px; color: #555; background: transparent; }
+.sheet svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sheet nav { margin-top: 8px; }
+.sheet a {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 14px;
+  gap: 16px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 13px;
+}
+.sheet a::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border: solid #777;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.sheet button:hover, .sheet a:hover { background: #f3f3f3; }
+@media (prefers-reduced-motion: reduce) {
+  .sheet:not([data-motion="full"]), .sheet:not([data-motion="full"])::backdrop { transition: none; }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated track skip</title>
+<link rel="stylesheet" href="track-skip.css">
+<script defer src="track-skip.js"></script>
+<body>
+  <main class="skip" aria-label="Track controls" data-motion="full">
+    <button aria-label="Previous track" aria-keyshortcuts="ArrowLeft">
+      <svg viewBox="0 0 40 32" aria-hidden="true">
+        <path class="incoming" d="M11 7 24 16 11 25Z"/>
+        <path class="outgoing" d="M11 7 24 16 11 25Z"/>
+        <path class="stop" d="M29 7V25"/>
+      </svg>
+    </button>
+    <div class="counter">
+      <output aria-live="polite" aria-atomic="true">Track 01</output>
+      <div class="steps" aria-hidden="true"></div>
+    </div>
+    <button aria-label="Next track" aria-keyshortcuts="ArrowRight">
+      <svg viewBox="0 0 40 32" aria-hidden="true">
+        <path class="incoming" d="M11 7 24 16 11 25Z"/>
+        <path class="outgoing" d="M11 7 24 16 11 25Z"/>
+        <path class="stop" d="M29 7V25"/>
+      </svg>
+    </button>
+  </main>
+</body>
+</html>

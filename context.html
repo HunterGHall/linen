@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated context menu</title>
+<link rel="stylesheet" href="context.css">
+<script defer src="context.js"></script>
+<body>
+  <main>
+    <div class="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+      <span id="name">Design notes</span>
+      <input aria-label="Note name" maxlength="48" hidden>
+      <svg class="star" viewBox="0 0 24 24" aria-label="Favorite" hidden><use href="#star"/></svg>
+      <button id="more" aria-label="Note actions" aria-haspopup="menu" aria-expanded="false" aria-controls="actions">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="3.5"/></svg>
+      </button>
+    </div>
+    <p>Right-click or hold for options</p>
+  </main>
+  <div id="actions" role="menu" aria-label="Note actions" data-motion="full" inert>
+    <button role="menuitem" tabindex="-1" id="rename">
+      <svg viewBox="0 0 24 24"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5"/></svg>Rename
+    </button>
+    <button role="menuitemcheckbox" tabindex="-1" aria-checked="false" id="favorite">
+      <svg viewBox="0 0 24 24"><path id="star" d="m12 2 3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1z"/></svg>Favorite
+    </button>
+    <button role="menuitemcheckbox" tabindex="-1" aria-checked="false" id="archive">
+      <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v10q0 1 1 1h14q1 0 1-1V9M10 13h4"/></svg><span>Archive</span>
+    </button>
+  </div>
+</body>
+</html>

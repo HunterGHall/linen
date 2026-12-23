@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated range slider</title>
+<link rel="stylesheet" href="range.css">
+<script defer src="range.js"></script>
+<style>
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #fafafa;
+  }
+</style>
+<body>
+  <div class="range" role="group" aria-label="Selected range" data-motion="full">
+    <span aria-hidden="true">20</span>
+    <div class="rail">
+      <div class="track">
+        <div class="fill"></div>
+        <input type="range" aria-label="Minimum" min="0" max="80" value="20">
+        <input type="range" aria-label="Maximum" min="20" max="100" value="80">
+      </div>
+    </div>
+    <span aria-hidden="true">80</span>
+  </div>
+</body>
+</html>

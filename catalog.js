@@ -27,5 +27,18 @@ const linenElements = [
   ['Animated Radio Buttons', 'radio'],
   ['Animated Progress Bar', 'progress'],
   ['Animated Toast Notification', 'toast'],
-  ['Animated Modal', 'modal']
+  ['Animated Modal', 'modal'],
+  ['Animated Bottom Sheet', 'sheet'],
+  ['Animated Context Menu', 'context'],
+  ['Animated Multi-Select', 'multi-select'],
+  ['Animated Range Slider', 'range'],
+  ['Animated Date Picker', 'date'],
+  ['Previous / Next Track Buttons', 'tracks'],
+  ['Animated Track Skip', 'track-skip'],
+  ['Shuffle Button', 'shuffle'],
+  ['Repeat Button', 'repeat'],
+  ['Connect to Phone', 'phone'],
+  ['Settings Button', 'settings'],
+  ['Settings Page Button', 'settings-link'],
+  ['AI Send Button', 'ai-send']
 ];

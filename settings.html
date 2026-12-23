@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings button</title>
+<link rel="stylesheet" href="settings.css">
+<script defer src="settings.js"></script>
+<body>
+  <main class="settings">
+    <button class="gear" type="button" aria-label="Settings" aria-controls="preferences" aria-expanded="false">
+      <svg viewBox="-20 -20 40 40" aria-hidden="true">
+        <path class="rim"/>
+        <circle r="5"/>
+        <path class="cross" d="M-10 0H10M0-10V10"/>
+      </svg>
+    </button>
+    <section id="preferences" aria-label="Settings" inert>
+      <label>Dark mode<input id="dark" type="checkbox" role="switch"></label>
+      <label>Animations<input id="motion" type="checkbox" role="switch" checked></label>
+    </section>
+  </main>
+</body>
+</html>

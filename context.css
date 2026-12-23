@@ -1,0 +1,69 @@
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #fafafa;
+  color: #161616;
+  font: 500 15px/1.4 "Segoe UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+main { width: min(320px, 90vw); }
+.note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 18px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 0 0 1px #0001, 0 4px 14px #00000009;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#name, input { flex: 1; min-width: 0; }
+#name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+input { font: inherit; border: none; padding: 0; background: transparent; color: inherit; }
+input::selection { background: #222; color: white; }
+.archived #name { text-decoration: line-through; color: #666; }
+p { margin: 14px 0 0; text-align: center; font-size: 13px; color: #696969; transition: opacity .14s; }
+.note:has([aria-expanded=true]) + p { opacity: 0; }
+svg { width: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+button { border: 0; background: transparent; cursor: pointer; color: inherit; font: inherit; }
+#more { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+#more:hover, #more[aria-expanded=true] { background: #eee; }
+:focus-visible { outline: 2px solid #888; outline-offset: 2px; }
+#actions {
+  position: fixed;
+  box-sizing: border-box;
+  width: min(196px, 94vw);
+  max-height: calc(100dvh - 20px);
+  overflow: auto;
+  padding: 6px;
+  border-radius: 17px;
+  background: #161616;
+  color: white;
+  box-shadow: 0 10px 25px #0002;
+  transition: transform .28s cubic-bezier(.2,.85,.24,1), opacity .16s;
+}
+#actions[inert] {
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(.9);
+  transition: transform .16s, opacity .14s, visibility 0s .16s;
+}
+#actions button {
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-radius: 12px;
+  padding: 0 13px;
+}
+#actions button:is(:hover,:focus-visible) { background: #333; outline: none; }
+#actions svg, .star { width: 18px; }
+.star, #favorite[aria-checked=true] svg { fill: currentColor; }
+.star[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #actions:not([data-motion="full"]) { transition: none; }
+}

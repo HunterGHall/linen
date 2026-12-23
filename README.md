@@ -29,3 +29,16 @@
 - 27 · [Animated progress bar](progress.html)
 - 28 · [Animated toast notification](toast.html)
 - 29 · [Animated modal](modal.html)
+- 30 · [Animated bottom sheet](sheet.html)
+- 31 · [Animated context menu](context.html)
+- 32 · [Animated multi-select](multi-select.html)
+- 33 · [Animated range slider](range.html)
+- 34 · [Animated date picker](date.html)
+- 35 · [Previous and next track buttons](tracks.html)
+- 36 · [Animated track skip](track-skip.html)
+- 37 · [Shuffle button](shuffle.html)
+- 38 · [Repeat button](repeat.html)
+- 39 · [Connect to phone](phone.html) — simulated connection
+- 40 · [Settings button](settings.html)
+- 41 · [Settings page button](settings-link.html)
+- 42 · [AI send button](ai-send.html) — simulated response

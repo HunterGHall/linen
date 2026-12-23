@@ -1,0 +1,46 @@
+.tracks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #161616;
+  font: 500 16px/1.4 "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tracks output {
+  width: clamp(94px, 34vw, 120px);
+  text-align: center;
+}
+.tracks button {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #161616;
+  color: white;
+  box-shadow: inset 0 1px 0 #333, 0 4px 8px #0001;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .18s, background .18s;
+}
+.tracks button:focus-visible { outline: 2px solid #777; outline-offset: 4px; }
+.tracks button:active { transform: scale(.92); }
+@media (hover:hover) {
+  .tracks button:hover { background: #282828; }
+}
+.tracks svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tracks:not([data-motion="full"]) button { transition: none; }
+}

@@ -1,0 +1,64 @@
+.range {
+  --low: 20%;
+  --high: 80%;
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  width: min(380px, 94vw);
+  height: 64px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border-radius: 32px;
+  background: #161616;
+  box-shadow: inset 0 1px 0 #333, 0 4px 8px #0001;
+  color: white;
+  font: 500 16px/1 "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.rail {
+  display: grid;
+  align-items: center;
+  padding: 0 14px;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+.track {
+  position: relative;
+  height: 4px;
+  background: #555;
+  border-radius: 2px;
+}
+.fill {
+  position: absolute;
+  inset: 0 calc(100% - var(--high)) 0 var(--low);
+  background: white;
+  transition: inset .25s ease-out;
+}
+.range input {
+  appearance: none;
+  position: absolute;
+  top: -7px;
+  margin: 0 0 0 -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  pointer-events: none;
+  transition: left .25s ease-out, transform .18s;
+}
+.range input:first-of-type { left: var(--low); }
+.range input:last-of-type { left: var(--high); }
+.range input::-webkit-slider-thumb { appearance: none; }
+.range input::-moz-range-thumb { opacity: 0; }
+.range input::-moz-range-track { background: transparent; }
+.range input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; z-index: 1; }
+.range input.active { transform: scale(1.2); z-index: 2; }
+.range.dragging input { transition-property: transform; }
+.range.dragging .fill { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .range:not([data-motion="full"]) * { transition: none; }
+}

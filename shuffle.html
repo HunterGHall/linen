@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shuffle button</title>
+<link rel="stylesheet" href="shuffle.css">
+<script defer src="shuffle.js"></script>
+<body>
+  <button class="shuffle" type="button" aria-label="Shuffle" aria-pressed="false" data-motion="full">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <g class="back">
+        <path class="line" d="M6 12C20 12 20 12 33 12"/>
+        <path class="head" d="M-5 -5 0 0 -5 5" transform="translate(33 12)"/>
+      </g>
+      <g class="front">
+        <path class="gap" d="M6 28C20 28 20 28 33 28"/>
+        <path class="line" d="M6 28C20 28 20 28 33 28"/>
+        <path class="head" d="M-5 -5 0 0 -5 5" transform="translate(33 28)"/>
+      </g>
+    </svg>
+  </button>
+</body>
+</html>

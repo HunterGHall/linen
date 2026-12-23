@@ -1,0 +1,68 @@
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #fafafa;
+}
+.skip {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 5vw, 22px);
+  font: 500 17px/1.4 "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #161616;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.skip button {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  padding: 0;
+  border: none;
+  background: #161616;
+  color: white;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: inset 0 1px 0 #333, 0 4px 8px #0001;
+  transition: background .2s, transform .18s;
+}
+.skip button:focus-visible { outline: 2px solid #777; outline-offset: 4px; }
+.skip button:active { transform: scale(.91); }
+@media (hover:hover) {
+  .skip button:hover { background: #272727; }
+}
+.skip svg {
+  width: 40px;
+  stroke: currentColor;
+  fill: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.skip button:first-child svg { transform: scaleX(-1); }
+.skip path { transform-box: fill-box; transform-origin: center; }
+.skip .incoming { opacity: 0; }
+.counter { position: relative; text-align: center; width: 102px; overflow: hidden; }
+.counter output { display: block; line-height: 32px; }
+.counter .old { position: absolute; inset: 0 0 auto; line-height: 32px; }
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 5px 0 3px;
+}
+.steps i {
+  width: 4px;
+  height: 4px;
+  border-radius: 4px;
+  background: #ccc;
+  transition: width .36s cubic-bezier(.2,.8,.25,1), background .24s;
+}
+.steps .current { width: 13px; background: #161616; }
+@media (prefers-reduced-motion: reduce) {
+  .skip:not([data-motion="full"]) * { transition: none; }
+}
