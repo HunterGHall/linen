@@ -27,8 +27,8 @@
   section { max-width: 620px; margin: 0 auto 32px; }
   h2 { width: fit-content; max-width: 85%; margin: 0 0 12px auto; padding: 8px 14px; border-radius: 16px; background: #2c2d2f; font: inherit; }
   p { margin: 0; color: #b9bcbe; }
-  section copy-button { margin: 6px 0 0 -7px; }
-  section copy-button[hidden], .no-copy section copy-button { display: none; }
+  .actions { display: flex; gap: 2px; margin: 6px 0 0 -7px; }
+  .actions[hidden], .no-copy section copy-button { display: none; }
   chat-dial.off { width: 0; visibility: hidden; }
   /* The settings page, laid out like Linen's. */
   .settings { position: fixed; inset: 0; z-index: 50; overflow-y: auto; background: #181919; animation: reveal .38s cubic-bezier(.22,.8,.24,1); }
@@ -52,6 +52,7 @@
 <script defer src="dial.js"></script>
 <script defer src="composer.js"></script>
 <script defer src="copy.js"></script>
+<script defer src="reactions.js"></script>
 <script defer src="hold-delete.js"></script>
 <script defer src="chats.js"></script>
 <body>
@@ -110,9 +111,16 @@
       copy.setAttribute('small', '');
       copy.setAttribute('motion', 'full');
       copy.setAttribute('text', item.text);
-      // Nothing to copy until the reply has arrived.
-      copy.hidden = item.text === '…' || Boolean(item.stopped);
-      section.append(question, answer, copy);
+      const reactions = document.createElement('reaction-bar');
+      reactions.setAttribute('motion', 'full');
+      customElements.whenDefined('reaction-bar').then(() => { reactions.value = item.reaction; });
+      reactions.addEventListener('react', event => { item.reaction = event.detail.value; });
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+      // Nothing to rate or copy until the reply has arrived.
+      actions.hidden = item.text === '…' || Boolean(item.stopped);
+      actions.append(reactions, copy);
+      section.append(question, answer, actions);
       return section;
     };
     // The tick for the exchange at the top of the chat is marked as you scroll.
@@ -160,7 +168,7 @@
         section.querySelector('p').textContent = text;
         const copy = section.querySelector('copy-button');
         copy.setAttribute('text', text);
-        copy.hidden = !complete;
+        section.querySelector('.actions').hidden = !complete;
         dial.items = sentIn.items;
         follow();
       };
